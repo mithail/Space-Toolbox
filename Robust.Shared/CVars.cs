@@ -310,6 +310,15 @@ namespace Robust.Shared
         public static readonly CVarDef<int> NetForceAckThreshold =
             CVarDef.Create("net.force_ack_threshold", 60, CVar.ARCHIVE | CVar.SERVERONLY);
 
+        // Arcane-Start
+        /// <summary>
+        ///     Send serialized game states larger than this many bytes reliably.
+        ///     Zero or less sends only explicitly forced states reliably.
+        /// </summary>
+        public static readonly CVarDef<int> NetPvsReliableSize =
+            CVarDef.Create("net.pvs_reliable_size", 488, CVar.ARCHIVE | CVar.SERVERONLY);
+        // Arcane-End
+
         /// <summary>
         /// This limits the number of new entities that can be sent to a client in a single game state. This exists to
         /// avoid stuttering on the client when it has to spawn a bunch of entities in a single tick. If ever entity

@@ -122,16 +122,19 @@ internal sealed partial class PvsSystem
         {
             var (overflowTick, overflowEnts) = session.Overflow.Value;
             session.Overflow = null;
-            ackedEnts = overflowEnts;
-
-            // Even though the acked tick might be newer, we have no guarantee that the client received the cached tick,
-            // so discard it unless they happen to be equal.
-            if (overflowTick != ackedTick)
+            // Arcane-Edit-Start: An obsolete overflow entry must not hide an exact match in sent history
+            if (overflowTick == ackedTick)
+            {
+                ackedEnts = overflowEnts;
+            }
+            else
             {
                 _entDataListPool.Return(overflowEnts);
                 DebugTools.Assert(!session.PreviouslySent.Values.Contains(overflowEnts));
-                return;
+                if (!session.PreviouslySent.TryGetValue(ackedTick, out ackedEnts))
+                    return;
             }
+            // Arcane-Edit-End
         }
         else if (!session.PreviouslySent.TryGetValue(ackedTick, out ackedEnts))
             return;

@@ -46,6 +46,7 @@ internal sealed partial class PvsSystem
             {
                 StateStream = stateStream,
                 ForceSendReliably = data.ForceSendReliably,
+                ReliableSize = _reliableSize, // Arcane
                 CompressionContext = ctx
             };
 

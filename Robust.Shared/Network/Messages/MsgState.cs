@@ -29,6 +29,7 @@ namespace Robust.Shared.Network.Messages
         internal bool HasWritten;
 
         internal bool ForceSendReliably;
+        internal int ReliableSize; // Arcane
 
         public override int EstimateBufferSize()
         {
@@ -132,16 +133,14 @@ namespace Robust.Shared.Network.Messages
         }
 
         /// <summary>
-        ///     Whether this state is sent reliably. Only forced states are: full state requests, and states for a client
-        ///     that has not acked for <see cref="CVars.NetForceAckThreshold"/> ticks.
+        /// <!-- Arcane-Edit-Start: Restore size-based reliable delivery -->
+        ///     Forced states are always reliable. Also send snapshots reliably when their serialized size
+        ///     exceeds <see cref="ReliableSize"/>; smaller deltas may still skip a lost packet.
         /// </summary>
-        /// <remarks>
-        ///     Every other state is sent unreliably. The issue is if we drop a fragment for a state then we can choke waiting for the next reliable one.
-        ///     Instead just keep sending the deltas from the last ack and one of them is likely to get through successfully before recovering the dropped packet.
-        /// </remarks>
+        /// <!-- Arcane-Edit-End -->
         public bool ShouldSendReliably()
         {
-            return ForceSendReliably;
+            return ForceSendReliably || (HasWritten && ReliableSize > 0 && MsgSize > ReliableSize); // Arcane-Edit: Restore size-based reliable delivery
         }
 
         public override NetDeliveryMethod DeliveryMethod => ShouldSendReliably()
