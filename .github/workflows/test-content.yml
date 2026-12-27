@@ -23,7 +23,7 @@ jobs:
       name: Check out content
       uses: actions/checkout@v7
       with:
-        repository: Russian-Colonial-Marines/open-space
+        repository: ss14-art/ss14-core
         ref: master
 
     - &submodule

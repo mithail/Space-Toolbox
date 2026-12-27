@@ -2,7 +2,7 @@
 
 <img alt="Space-Toolbox" width="520" src="https://raw.githubusercontent.com/space-wizards/asset-dump/3dd3078e49e3a7e06709a6e0fc6e3223d8d44ca2/robust.png">
 
-**Собственный движок для [Open-Space](https://github.com/Russian-Colonial-Marines/open-space) на базе QuietToolbox и RobustToolbox 299.3.0**
+**Собственный движок для [Open-Space](https://github.com/ss14-art/ss14-core) на базе QuietToolbox и RobustToolbox 299.3.0**
 
 [![GitHub](https://img.shields.io/badge/GitHub-Space--Toolbox-24292f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ss14-art/Space-Toolbox)
 [![.NET SDK](https://img.shields.io/badge/.NET%20SDK-10-512bd4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
@@ -17,7 +17,7 @@
 
 ## О проекте
 
-**Space-Toolbox** - форк [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox) и официального [RobustToolbox](https://github.com/space-wizards/RobustToolbox) (`v299.3.0`), подготовленный для игровой сборки [Open-Space](https://github.com/Russian-Colonial-Marines/open-space).
+**Space-Toolbox** - форк [QuietToolbox](https://github.com/Trauma-Station/QuietToolbox) и официального [RobustToolbox](https://github.com/space-wizards/RobustToolbox) (`v299.3.0`), подготовленный для игровой сборки [Open-Space](https://github.com/ss14-art/ss14-core).
 
 Репозиторий представляет собой **движок** (как BYOND для SS13) и не запускается отдельно без контентного репозитория `open-space`.
 
@@ -43,13 +43,13 @@ dotnet test RobustToolbox.slnx --no-build -c Debug
 ```
 
 > [!TIP]
-> Для запуска игры подключите `Space-Toolbox` как сабмодуль `RobustToolbox` в репозитории [Open-Space](https://github.com/Russian-Colonial-Marines/open-space) (ветка `engine`) и следуйте инструкции в его `README.md`.
+> Для запуска игры подключите `Space-Toolbox` как сабмодуль `RobustToolbox` в репозитории [Open-Space](https://github.com/ss14-art/ss14-core) (ветка `master`) и следуйте инструкции в его `README.md`.
 
 ## Ресурсы
 
 | Ресурс | Описание |
 | --- | --- |
-| [Open-Space](https://github.com/Russian-Colonial-Marines/open-space) | Основной контентный репозиторий. |
+| [Open-Space](https://github.com/ss14-art/ss14-core) | Основной контентный репозиторий. |
 | [Space-Toolbox](https://github.com/ss14-art/Space-Toolbox) | Исходный код движка, задачи и PR. |
 | [MANIFEST.md](./OpenSpaceAudit/MANIFEST.md) | Манифест версий, аудит доноров и инструкции отката. |
 | [Документация SS14](https://docs.spacestation14.io/) | Общая документация по RobustToolbox и SS14. |
