@@ -23,17 +23,23 @@ jobs:
       name: Check out content
       uses: actions/checkout@v7
       with:
-        repository: Trauma-Station/Trauma-Station
-        submodules: recursive
+        repository: Russian-Colonial-Marines/open-space
+        ref: master
+
     - &submodule
-      name: Check out engine version
+      name: Check out engine under test
+      uses: actions/checkout@v7
+      with:
+        repository: ${{ github.repository }}
+        ref: ${{ github.sha }}
+        path: RobustToolbox
+        submodules: recursive
+
+    - &prepare
+      name: Use the checked-out engine
       run: |
         touch BuildChecker/DISABLE_SUBMODULE_AUTOUPDATE
-        cd RobustToolbox
-        git fetch origin ${{ github.sha }}
-        git checkout FETCH_HEAD
-        git submodule update --init --recursive
-        cp global.json ..
+        cp RobustToolbox/global.json .
 
     - &restore
       name: Install dependencies
@@ -64,6 +70,7 @@ jobs:
     steps:
     - *checkout
     - *submodule
+    - *prepare
     - *restore
     - name: Build Project
       run: dotnet build --configuration Release --no-restore /m
@@ -76,6 +83,7 @@ jobs:
     steps:
     - *checkout
     - *submodule
+    - *prepare
     - &download_build
       name: Download build artifacts
       uses: actions/download-artifact@v4
@@ -99,6 +107,7 @@ jobs:
     steps:
     - *checkout
     - *submodule
+    - *prepare
     - *download_build
 
     - name: Run main Content.IntegrationTests
@@ -126,6 +135,7 @@ jobs:
     steps:
     - *checkout
     - *submodule
+    - *prepare
     - *download_build
 
     - name: Run MapTests
@@ -153,6 +163,7 @@ jobs:
     steps:
     - *checkout
     - *submodule
+    - *prepare
     - *download_build
 
     - name: Run GameRuleTests
@@ -176,21 +187,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Check out content
-      uses: actions/checkout@v4.2.2
-      with:
-        repository: Trauma-Station/Trauma-Station
-        submodules: recursive
-    - name: Disable submodule autoupdate
-      run: touch BuildChecker/DISABLE_SUBMODULE_AUTOUPDATE
-    - name: Check out engine version
-      run: |
-        cd RobustToolbox
-        git fetch origin ${{ github.sha }}
-        git checkout FETCH_HEAD
-        git submodule update --init --recursive
-    - name: Replace global.json
-      run: cp RobustToolbox/global.json .
+    - *checkout
+    - *submodule
+    - *prepare
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v4.1.0
