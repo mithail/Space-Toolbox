@@ -742,7 +742,8 @@ public abstract partial class SharedPhysicsSystem
         _solveIslandsJob.Data = data;
         _solveIslandsJob.Prediction = prediction;
 
-        _parallel.ProcessNow(_solveIslandsJob, islands.Length);
+        if (!TryBatchIslands(islands, prediction))
+            _parallel.ProcessNow(_solveIslandsJob, islands.Length);
 
         // Update data sequentially
         for (var i = 0; i < islands.Length; i++)
